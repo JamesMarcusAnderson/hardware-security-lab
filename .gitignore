@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Local working dumps are not committed - they may contain real device data
+dumps/
+*.bin.orig
