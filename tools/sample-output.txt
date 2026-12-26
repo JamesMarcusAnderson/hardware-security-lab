@@ -1,0 +1,52 @@
+========================================================================
+Firmware analysis: samples/sample_firmware.bin
+========================================================================
+Size:        16384 bytes (16.00 KiB)
+SHA-256:     ed2f7df1146e233c30b14ba2a69a93efdc44db0ed21ba33269ac642df0f80eb0
+Entropy:     3.2654 bits/byte - low (structured data, text, or uncompressed code)
+
+Per-block entropy (block size = 1024 bytes):
+  Block      Offset   Entropy  Assessment
+      0  0x00000000    2.2901  low (structured data, text, or uncompressed code)
+      1  0x00000400    2.6387  low (structured data, text, or uncompressed code)
+      2  0x00000800    7.8207  very high (compressed or encrypted data is likely)
+      3  0x00000c00    7.8254  very high (compressed or encrypted data is likely)
+      4  0x00001000    7.7909  very high (compressed or encrypted data is likely)
+      5  0x00001400    7.8317  very high (compressed or encrypted data is likely)
+      6  0x00001800    2.3339  low (structured data, text, or uncompressed code)
+      7  0x00001c00    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+      8  0x00002000    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+      9  0x00002400    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+     10  0x00002800    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+     11  0x00002c00    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+     12  0x00003000    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+     13  0x00003400    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+     14  0x00003800    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+     15  0x00003c00    0.0000  very low (sparse / structured / mostly zero or repeated bytes)
+  Sparkline (0-8 bits/byte): |--@@@@-         |
+
+Detected signatures:
+  0x00001900  gzip                         gzip compressed data
+  0x00001a95  PEM certificate              PEM-encoded X.509 certificate
+  0x00001a95  PEM private key              PEM-encoded key / certificate block
+
+Printable strings (min length 4): 71 found
+Interesting strings:
+  0x00000020  [U-Boot bootloader] U-Boot 2023.07 (Jul 10 2023 - 00:00:00 +0000) SAMPLE BUILD
+  0x00000476  [Linux kernel version string] Linux version 5.15.0-sample (builder@localhost) (gcc version 12.2.0) #1
+  0x000004be  [BusyBox userland] BusyBox v1.36.1 multi-call binary.
+  0x000004e9  [OpenWrt firmware] OpenWrt SAMPLE 22.03.0, r19685-512e76967f
+  0x000004e1  [shell path] /bin/sh
+  0x00000400  [kernel console parameter] bootargs=console=ttyS0,115200 root=/dev/mtdblock2 rootfstype=squashfs
+  0x00000446  [kernel MTD partition layout] mtdparts=spi0.0:256k(boot),4m(kernel),-(rootfs)
+  0x00000400  [bootloader boot arguments variable] bootargs=console=ttyS0,115200 root=/dev/mtdblock2 rootfstype=squashfs
+  0x00000529  [copyright string] Copyright (c) 2023 Sample Project Contributors
+
+Architecture hints:
+  - ARM / AArch64 (from strings matching /\bARM\b|aarch64|armv7|armv8|cortex/)
+
+Notes:
+  - High-entropy regions are usually compressed or encrypted;
+    low-entropy regions are usually code, strings, or padding.
+  - Signature offsets are candidates for carving / extraction,
+    not proof of a valid embedded file - verify each one.
