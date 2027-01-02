@@ -1,0 +1,12 @@
+samples/sample_firmware.bin
+tools/make_sample_fw.py
+tools/sample-output.txt
+autonomy/gate.py
+autonomy/derive.py
+autonomy/config.json
+autonomy/protected.txt
+autonomy/protected.sha256
+autonomy/fixtures/bad/tools/fw_analyze.py
+autonomy/fixtures/good/AUTONOMY.md
+autonomy/fixtures/protected/tools/make_sample_fw.py
+autonomy/fixtures/selfedit/autonomy/loop.py

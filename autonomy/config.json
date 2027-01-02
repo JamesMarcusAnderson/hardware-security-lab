@@ -1,0 +1,1 @@
+{"gate_cmd":["sh","-c","python3 tools/fw_analyze.py samples/sample_firmware.bin | diff - tools/sample-output.txt"],"max_generations":4,"repo":"bench-interface-bringup-notes","wall_clock_s":600}
