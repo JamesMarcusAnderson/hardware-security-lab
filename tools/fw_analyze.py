@@ -1,4 +1,4 @@
-
+#!/usr/bin/env python3
 """
 fw_analyze.py - Firmware image analysis tool (pure Python, stdlib only)
 

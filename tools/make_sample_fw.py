@@ -1,4 +1,4 @@
-
+#!/usr/bin/env python3
 """
 make_sample_fw.py - Generate a synthetic sample firmware blob.
 
