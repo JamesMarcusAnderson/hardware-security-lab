@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """
 make_sample_fw.py - Generate a synthetic sample firmware blob.
 
@@ -34,7 +34,7 @@ import sys
 HEADER_SIZE = 0x0400
 CONFIG_SIZE = 0x0400
 RANDOM_SIZE = 0x1000
-TOTAL_SIZE = 0x4000  # 16 KiB
+TOTAL_SIZE = 0x4000
 
 BOOTLOADER_STRINGS = [
     b"U-Boot 2023.07 (Jul 10 2023 - 00:00:00 +0000) SAMPLE BUILD\x00",
@@ -66,38 +66,38 @@ FAKE_PEM = (
 
 def build_sample(seed: int) -> bytes:
     rng = random.Random(seed)
-    # os.urandom is not seedable; use the seeded RNG for reproducibility
-    # while keeping the bytes statistically random for entropy purposes.
+
+
     random_region = bytes(rng.getrandbits(8) for _ in range(RANDOM_SIZE))
 
     buf = bytearray(b"\x00" * TOTAL_SIZE)
 
-    # --- Fake bootloader header at offset 0 -------------------------------
-    # Magic resembling a generic vendor header, a version, and a load address.
-    # This is invented for this sample; it is not any vendor's real format.
+
+
+
     struct.pack_into(">4sHHIII", buf, 0,
-                     b"SMPB",   # sample magic
-                     1,         # header version
+                     b"SMPB",
+                     1,
                      HEADER_SIZE,
-                     0x80008000,  # fictional load address
+                     0x80008000,
                      TOTAL_SIZE,
-                     0)           # checksum left 0 in the sample
+                     0)
     offset = 32
     for s in BOOTLOADER_STRINGS:
         buf[offset:offset + len(s)] = s
         offset += len(s)
 
-    # --- Config / strings region ------------------------------------------
+
     offset = HEADER_SIZE
     for s in CONFIG_STRINGS:
         buf[offset:offset + len(s)] = s
         offset += len(s)
 
-    # --- High-entropy region ----------------------------------------------
+
     start = HEADER_SIZE + CONFIG_SIZE
     buf[start:start + RANDOM_SIZE] = random_region
 
-    # --- Real gzip member ---------------------------------------------------
+
     payload = (
         b"This is compressible text inside a gzip member embedded in a "
         b"synthetic firmware sample. It stands in for a compressed "
@@ -110,11 +110,11 @@ def build_sample(seed: int) -> bytes:
     gz_offset = start + RANDOM_SIZE + 0x100
     buf[gz_offset:gz_offset + len(gz_bytes)] = gz_bytes
 
-    # --- Fake PEM block -----------------------------------------------------
+
     pem_offset = gz_offset + len(gz_bytes) + 0x100
     buf[pem_offset:pem_offset + len(FAKE_PEM)] = FAKE_PEM
 
-    # A simple additive checksum over everything else, stored in the header
+
     checksum = sum(buf[32:]) & 0xFFFFFFFF
     struct.pack_into(">I", buf, 20, checksum)
 

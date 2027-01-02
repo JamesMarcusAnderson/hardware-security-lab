@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """
 fw_analyze.py - Firmware image analysis tool (pure Python, stdlib only)
 
@@ -30,10 +30,10 @@ import re
 import sys
 from collections import Counter
 
-# ---------------------------------------------------------------------------
-# Magic signatures: (name, bytes, description)
-# Offsets are searched anywhere in the file unless noted.
-# ---------------------------------------------------------------------------
+
+
+
+
 SIGNATURES = [
     ("gzip", b"\x1f\x8b\x08", "gzip compressed data"),
     ("zip / APK / JAR", b"PK\x03\x04", "ZIP local file header"),
@@ -70,7 +70,7 @@ SIGNATURES = [
     ("SQLite database", b"SQLite format 3\x00", "SQLite database file"),
 ]
 
-# Strings that commonly appear in bootloader / firmware images
+
 INTERESTING_STRING_PATTERNS = [
     (r"U-Boot", "U-Boot bootloader"),
     (r"Das U-Boot", "U-Boot bootloader"),
@@ -91,7 +91,7 @@ INTERESTING_STRING_PATTERNS = [
 ]
 
 ARCH_HINTS = [
-    # (pattern in strings, hint)
+
     (r"\bARM\b|aarch64|armv7|armv8|cortex", "ARM / AArch64"),
     (r"\bMIPS\b|mipsel|mips64", "MIPS"),
     (r"\bPowerPC\b|\bppc\b|ppc64", "PowerPC"),
@@ -155,7 +155,7 @@ def find_signatures(data: bytes) -> list[tuple[str, int, str]]:
             idx = data.find(magic, start)
             if idx == -1:
                 break
-            # Special-case noisy short magics
+
             if name.startswith("JFFS2") and idx % 4 != 0:
                 start = idx + 1
                 continue
@@ -195,7 +195,7 @@ def elf_arch_hint(data: bytes) -> str | None:
         return None
     ei_class = {1: "32-bit", 2: "64-bit"}.get(data[4], f"class={data[4]}")
     ei_data = {1: "little-endian", 2: "big-endian"}.get(data[5], f"encoding={data[5]}")
-    # e_machine is endian-dependent; read both ways and report the raw value
+
     if data[5] == 2:
         machine = int.from_bytes(data[18:20], "big")
     else:
@@ -230,7 +230,7 @@ def analyse(path: str, block_size: int, min_string: int, show_strings: bool,
     print(f"Entropy:     {overall:.4f} bits/byte - {entropy_label(overall)}")
     print()
 
-    # Per-block entropy
+
     print(f"Per-block entropy (block size = {block_size} bytes):")
     print(f"  {'Block':>5}  {'Offset':>10}  {'Entropy':>8}  Assessment")
     block_entropies: list[float] = []
@@ -244,7 +244,7 @@ def analyse(path: str, block_size: int, min_string: int, show_strings: bool,
         print(f"  Sparkline (0-8 bits/byte): |{sparkline(block_entropies)}|")
     print()
 
-    # Signatures
+
     print("Detected signatures:")
     hits = find_signatures(data)
     if hits:
@@ -259,7 +259,7 @@ def analyse(path: str, block_size: int, min_string: int, show_strings: bool,
         print(f"Header analysis: {elf_hint}")
         print()
 
-    # Strings
+
     strings = extract_strings(data, min_length=min_string)
     print(f"Printable strings (min length {min_string}): {len(strings)} found")
 
@@ -277,7 +277,7 @@ def analyse(path: str, block_size: int, min_string: int, show_strings: bool,
         print("  (none matched the built-in patterns)")
     print()
 
-    # Architecture hints
+
     print("Architecture hints:")
     arch_found = False
     if elf_hint:
